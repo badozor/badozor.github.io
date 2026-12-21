@@ -9,4 +9,5 @@
 "biomarkfinder","Biomarker discovery pipeline based on R and python (classification, continuous and survival outcomes, foundation models such as Geneformer)","[biomarkfinder](https://github.com/badozor/biomarkfinder)","in construction"
 "mahab","Species distribution mapping based on the Mahalanobis distance computed from environmental variables at presence sites","[mahab](https://github.com/badozor/mahab)","0.4"
 "skeltools","Creates a standard project structure (data, archive, tmp, src) for R analyses, with optional layers for Python and C/C++","[skeltools](https://github.com/badozor/skeltools)","0.1.0"
+"depvario","Analysis and modelling of spatial and temporal dependence of structured data (residual variograms, great-circle distances between sites, neighbourhoods)","[depvario](https://github.com/badozor/depvario)","0.1.0"
 "zzz","  ","  ","0.1"
