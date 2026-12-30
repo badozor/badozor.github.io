@@ -96,8 +96,9 @@ Note: the page is spelled **"Ressources"** (French spelling) in the navbar, file
 
 ## Automation in place
 
-- A weekly scheduled task "MAJ page Builds GitHub" (Mondays 08:37 Europe/Zurich) compares Pierre's GitHub repos with the two package CSVs. It adds new rows, re-knits `builds.Rmd` with rmarkdown 2.27, and opens a **pull request** (branch `update-builds-YYYY-MM-DD`) rather than pushing to `main`.
-- Account-level GitHub API calls (`users/badozor/repos`) are blocked in Claude sessions. Repo listing goes through the session's repo-listing tool instead.
+- A weekly scheduled task "MAJ page Builds GitHub" (Mondays 08:37 Europe/Zurich) compares Pierre's GitHub repos with the two package CSVs. It adds new rows, re-knits `builds.Rmd` with rmarkdown 2.27, pushes a branch `update-builds-YYYY-MM-DD`, opens a **pull request** and then **merges it into `main` automatically** (Pierre's request, 2026-12-30). It merges only if the PR is clean and the render check passed (only `builds.html` and the CSVs changed, `site_libs` untouched, `header-attrs-2.27` and `jquery-3.6.0` referenced). Otherwise it leaves the PR open and reports. It also merges a clean PR left open from a previous week first.
+- `gh pr create` (GraphQL) is refused in these sessions. PRs are opened and merged with the REST API: `gh api repos/badozor/badozor.github.io/pulls` and `gh api -X PUT .../pulls/<n>/merge -f merge_method=merge`. Deleting merged branches through the API is refused; Pierre deletes them by hand.
+- Account-level GitHub API calls (`users/badozor/repos`) are blocked in Claude sessions. Repo listing goes through the session's repo-listing tool, or as a fallback `gh api -X GET search/repositories -f q='user:badozor'` (public repos only). `badozor/badozor` (profile README) is not a package and is ignored.
 
 ## Known loose ends (not fixed, for awareness)
 
